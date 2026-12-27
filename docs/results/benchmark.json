@@ -1,0 +1,59 @@
+{
+  "slow_no_prewhere": {
+    "runs": 5,
+    "ms": 109,
+    "memory_mib": 17,
+    "read_rows": 28113076,
+    "error_code": 0,
+    "failed_runs": 0
+  },
+  "slow_before": {
+    "runs": 5,
+    "ms": 14,
+    "memory_mib": 8,
+    "read_rows": 28113076,
+    "error_code": 0,
+    "failed_runs": 0
+  },
+  "slow_after": {
+    "runs": 5,
+    "ms": 6,
+    "memory_mib": 7,
+    "read_rows": 65536,
+    "error_code": 0,
+    "failed_runs": 0
+  },
+  "memory_before": {
+    "runs": 3,
+    "ms": 339,
+    "memory_mib": 1958,
+    "read_rows": 14712832,
+    "error_code": 241,
+    "failed_runs": 3
+  },
+  "memory_after": {
+    "runs": 3,
+    "ms": 4203,
+    "memory_mib": 1148,
+    "read_rows": 28113076,
+    "error_code": 0,
+    "failed_runs": 0
+  },
+  "memory_in_order": {
+    "runs": 1,
+    "ms": 13815,
+    "memory_mib": 292,
+    "read_rows": 28113076,
+    "error_code": 0,
+    "failed_runs": 0
+  },
+  "memory_no_limit": {
+    "runs": 3,
+    "ms": 1848,
+    "memory_mib": 2338,
+    "read_rows": 28113076,
+    "error_code": 0,
+    "failed_runs": 0
+  },
+  "clickhouse_version": "26.8.78.4"
+}

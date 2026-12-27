@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+.venv/
+# 196 MB public dataset, downloaded by `make benchmark`
+data/public/

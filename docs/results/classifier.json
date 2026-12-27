@@ -1,0 +1,8 @@
+{
+  "test_tickets": 100,
+  "rules_accuracy": 0.9,
+  "model_accuracy": 0.98,
+  "templates": 62,
+  "rules_accuracy_all_tickets": 0.88,
+  "model_accuracy_unseen_wording": 0.358
+}
