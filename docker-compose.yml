@@ -1,0 +1,37 @@
+# ClickHouse for the triage tool. Kafka is optional: `docker compose --profile kafka up -d`.
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.8   # LTS release line
+    environment:
+      # Local demo credentials only. Do not reuse them on a real server.
+      CLICKHOUSE_DB: triage
+      CLICKHOUSE_USER: triage
+      CLICKHOUSE_PASSWORD: triage
+    ports:
+      # 127.0.0.1 = reachable from this computer only.
+      - "127.0.0.1:8123:8123"   # HTTP, used by Python
+      - "127.0.0.1:9000:9000"   # native, used by clickhouse-client
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--user", "triage", "--password", "triage", "--query", "SELECT 1"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  kafka:
+    image: apache/kafka:4.1.0
+    profiles: ["kafka"]          # not started by a plain `docker compose up`
+    environment:
+      # One node that is both broker and controller (KRaft mode, no ZooKeeper).
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+volumes:
+  clickhouse_data:
