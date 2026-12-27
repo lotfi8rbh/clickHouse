@@ -21,8 +21,10 @@ A partition key with too many values, for example `PARTITION BY user_id`, has th
 2. **If you cannot batch, use asynchronous inserts.** The server collects small inserts and writes them together:
 
    ```sql
-   ALTER USER my_app SETTINGS async_insert = 1, wait_for_async_insert = 1;
+   ALTER USER my_app MODIFY SETTINGS async_insert = 1, wait_for_async_insert = 1;
    ```
+
+   Do not leave out `MODIFY`: without it, the user's other settings and profiles are removed.
 
    Keep `wait_for_async_insert = 1`. With 0, the client gets an OK before the data is on disk and may never see an error.
 3. **Partition by month or not at all**, unless you delete data by partition.

@@ -64,7 +64,7 @@ Spilling to disk is slower than having enough memory, but the query finishes. Cl
 
 ## How to run
 
-You need Docker, Python 3.11 or newer, and `make`.
+You need Docker, Python 3.12 or newer, and `make`.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate

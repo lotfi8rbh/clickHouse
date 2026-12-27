@@ -6,8 +6,9 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from triage.classify import RESULTS_PATH as CLASSIFIER_PATH, classify_by_rules
 from triage.benchmark import RESULTS_PATH as BENCHMARK_PATH
+from triage.classify import RESULTS_PATH as CLASSIFIER_PATH
+from triage.classify import classify_by_rules
 from triage.db import get_client
 
 BLUE = "#257de0"
